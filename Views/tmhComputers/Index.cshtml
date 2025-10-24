@@ -1,0 +1,53 @@
+﻿@model IEnumerable<TranMinhHieu_231230780_de01.Models.tmhComputer>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.tmhComName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.tmhComPrice)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.tmhComImage)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.tmhComStatus)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.tmhComName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.tmhComPrice)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.tmhComImage)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.tmhComStatus)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.tmhID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.tmhID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.tmhID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
